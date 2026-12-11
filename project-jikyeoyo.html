@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>지켜요 - AI 스마트 복약관리 시스템 | algethi97</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    /* 상세페이지 전용 보조 스타일: 기존 색 변수(--black, --line, --muted, --surface-subtle)만 사용 */
+    .detail-meta { width: 100%; border-collapse: collapse; margin: 0.5rem 0 0; font-size: 15px; }
+    .detail-meta th, .detail-meta td,
+    .detail-table th, .detail-table td { border-bottom: 1px solid var(--line); padding: 0.6rem 0.5rem; text-align: left; vertical-align: top; }
+    .detail-meta th { width: 7.5rem; color: var(--muted); font-weight: 500; white-space: nowrap; }
+    .detail-table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1rem; font-size: 14px; }
+    .detail-table thead th { border-bottom: 2px solid var(--black); font-weight: 600; }
+    .detail-table td.num { text-align: right; white-space: nowrap; }
+    .detail-table tr.pick td { font-weight: 600; }
+    .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .stat-box { border: 1px solid var(--black); padding: 1rem; background: var(--paper); }
+    .stat-box strong { display: block; font-size: 1.9rem; line-height: 1.2; color: var(--black); }
+    .stat-box span { font-size: 14px; color: var(--muted); }
+    .flow-steps { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.75rem 0 1rem; font-size: 14px; }
+    .flow-steps span { border: 1px solid var(--black); padding: 0.3rem 0.6rem; background: var(--paper); }
+    .flow-steps span.human { background: var(--surface-subtle); font-weight: 600; }
+    .flow-steps i { font-style: normal; color: var(--muted); }
+    .timeline { list-style: none; padding: 0; margin: 0.75rem 0; border-left: 2px solid var(--black); }
+    .timeline li { padding: 0 0 1rem 1.1rem; position: relative; }
+    .timeline li::before { content: ""; position: absolute; left: -6px; top: 0.45rem; width: 10px; height: 10px; background: var(--black); }
+    .timeline time { font-weight: 600; margin-right: 0.4rem; }
+    .story { border-left: 3px solid var(--black); padding: 0.25rem 0 0.25rem 1rem; margin: 1rem 0; }
+    .story dt { font-weight: 600; margin-top: 0.5rem; }
+    .story dd { margin: 0.15rem 0 0; color: var(--ink); }
+    .detail-note { font-size: 13px; color: var(--muted); margin-top: 0.5rem; }
+    .card h3 { margin: 1.5rem 0 0.5rem; }
+    .card ul { padding-left: 1.2rem; }
+    .card li { margin: 0.25rem 0; }
+    .detail-figure { margin: 1rem 0; }
+    .detail-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .detail-figure a { display: block; }
+    .detail-figure a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .detail-figure figcaption { font-size: 13px; color: var(--muted); margin-top: 0.3rem; }
+    .detail-figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .detail-figure-pair .detail-figure { margin: 0; }
+    @media (max-width: 640px) { .detail-table { font-size: 13px; } .detail-meta th { width: 5.5rem; } .detail-figure-pair { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body class="standalone-page">
+
+  <!-- 상단 네비게이션 헤더 (portfolio.html과 같은 구조, 포트폴리오 탭 활성) -->
+  <header class="nav-header">
+    <div class="nav-inner">
+      <a href="index.html" class="home-button" aria-label="홈페이지로 돌아가기" title="홈페이지로 돌아가기">
+        <svg class="home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+      </a>
+      <div class="tabs-container">
+        <nav class="tabs-grid four-tabs">
+          <a href="about.html" class="tab-item" id="tab-about"><span class="tab-emoji">👤</span> 자기소개</a>
+          <a href="portfolio.html" class="tab-item active" id="tab-portfolio"><span class="tab-emoji">💼</span> 포트폴리오</a>
+          <a href="guestbook.html" class="tab-item" id="tab-guestbook"><span class="tab-emoji">📝</span> 방명록</a>
+          <a href="game.html" class="tab-item" id="tab-game"><span class="tab-emoji">🍊</span> 만다린 게임</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1 class="page-title">지켜요 - AI 스마트 복약관리 시스템</h1>
+      <p class="page-subtitle">약 먹는 순간을, AI가 함께 확인합니다. 주간보호센터 어르신의 복약을 얼굴·음성·복용 동작으로 확인하고 기록하는 관리자 대시보드·키오스크 시스템입니다.</p>
+    </div>
+
+    <!-- 0. 프로젝트 요약 -->
+    <section class="card">
+      <h2>프로젝트 요약</h2>
+      <table class="detail-meta">
+        <tr><th>기간</th><td>2026.11.25 ~ 2026.12.09 (15일)</td></tr>
+        <tr><th>팀</th><td>4명 · <strong>팀장</strong></td></tr>
+        <tr><th>내 역할</th><td>기획·기능흐름도 설계, 약봉투·건강기능식품 등록 AI 에이전트, 복약 코디네이터 에이전트·복약 알람, 팀 Git·명세 규칙, 코드 모듈화 리팩터링</td></tr>
+        <tr><th>팀 실적</th><td>커밋 180건 · PR 26건 병합 · 이슈 34/36 완료 (이 중 내가 올린 PR 14건)</td></tr>
+        <tr><th>핵심 결과</th><td>합성 약봉투 545품목 중 <strong>411품목(75.4%) 자동 확정, 틀린 확정 0건</strong></td></tr>
+      </table>
+      <div class="skills-tags" style="margin-top:1rem">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">FastAPI</span>
+        <span class="skill-tag">SQLite</span>
+        <span class="skill-tag">NAVER CLOVA OCR</span>
+        <span class="skill-tag">RapidFuzz</span>
+        <span class="skill-tag">Ollama (Qwen3.5-4B)</span>
+        <span class="skill-tag">식약처·식품안전나라 API</span>
+        <span class="skill-tag">PaddleOCR</span>
+        <span class="skill-tag">pytest</span>
+        <span class="skill-tag">uv</span>
+      </div>
+    </section>
+
+    <!-- 1. 왜 만들었나 -->
+    <section class="card">
+      <h2>왜 만들었나</h2>
+      <p>어르신이 드시는 약은 많아지고, 확인할 사람은 부족합니다. 약이 많을수록 무엇을, 언제, 정말 드셨는지 확인하기 어려워집니다.</p>
+      <div class="stat-grid">
+        <div class="stat-box"><strong>1,051만 명</strong><span>65세 이상 인구, 전체의 20.3% (통계청 2025 고령자 통계)</span></div>
+        <div class="stat-box"><strong>70.2%</strong><span>75세 이상 중 5개 이상 약을 계속 복용, OECD 평균 48.3% (심평원 2019)</span></div>
+        <div class="stat-box"><strong>99만 명</strong><span>2043년 요양보호사 부족 전망 (KDI 전망)</span></div>
+      </div>
+      <p>기존 복약알림기는 시간을 알려 주는 데서 멈춥니다. 「지켜요」는 알림을 넘어 <strong>본인 확인과 실제 복용 여부까지</strong> 함께 확인합니다.</p>
+    </section>
+
+    <!-- 2. 무엇을 만들었나 -->
+    <section class="card">
+      <h2>무엇을 만들었나</h2>
+      <p>화면 두 개, 서버 하나, DB 하나, AI 모듈 넷, AI 에이전트 셋으로 구성했습니다.</p>
+      <table class="detail-table">
+        <thead><tr><th>화면</th><th>사용자</th><th>하는 일</th></tr></thead>
+        <tbody>
+          <tr><td>관리자 대시보드</td><td>원장·요양보호사</td><td>어르신·약 등록, 복약 현황, 원격 확인(HITL), 재고·이력</td></tr>
+          <tr><td>온이 키오스크</td><td>어르신</td><td>복약 알림, 얼굴·이름 본인 확인, 복약 시범, 복용 동작 확인</td></tr>
+        </tbody>
+      </table>
+      <h3>어르신의 하루, 6장면</h3>
+      <div class="flow-steps">
+        <span class="human">① 약봉투 촬영·등록</span><i>→</i>
+        <span>② 12:30 음성 알림</span><i>→</i>
+        <span>③ 얼굴·이름 확인</span><i>→</i>
+        <span>④ 온이 복약 시범</span><i>→</i>
+        <span>⑤ 복용 동작 확인</span><i>→</i>
+        <span>⑥ 관리자 확인·기록</span>
+      </div>
+      <p class="detail-note">진하게 표시한 ①과, ②·⑤의 판정 흐름(복약 코디네이터·알람)이 제가 맡은 부분입니다.</p>
+      <figure class="detail-figure">
+        <a href="images/jikyeoyo/dashboard.png" target="_blank" rel="noopener" aria-label="관리자 대시보드 시연 화면 원본 크기로 보기">
+          <img src="images/jikyeoyo/dashboard.png" width="1920" height="1080" loading="lazy" alt="관리자 대시보드 홈 화면. 위쪽에 입소자 12명과 확인 필요 5명 현황, 왼쪽에 입소자별 복약 상태, 가운데에 복용 기록이 없는 약의 후속 조치, 오른쪽에 오늘 식단 주의 입소자 목록이 보인다.">
+        </a>
+        <figcaption>관리자 대시보드 홈. 입소자별 복약 상태, 복용 기록이 없는 약의 후속 조치, 약·식단 상호작용 주의 대상을 한 화면에 모았습니다. 화면 속 어르신은 가상 인물입니다.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. 내 역할 -->
+    <section class="card">
+      <h2>내 역할</h2>
+      <p>팀장으로 기획과 협업 규칙을 만들고, 사진 한 장을 등록 초안으로 바꾸는 <strong>등록 AI 파이프라인</strong>과 복약 판정 흐름을 맡았습니다.</p>
+      <table class="detail-table">
+        <thead><tr><th>단계</th><th>작업</th><th>기간</th><th>산출물</th></tr></thead>
+        <tbody>
+          <tr><td>기획·설계</td><td>요구사항 정의, 기능흐름도 1-1 작성</td><td>11/25</td><td>기능흐름도, README</td></tr>
+          <tr><td>기획·설계</td><td>팀 Git 협업 규칙(AGENTS.md), 명세서 템플릿</td><td>11/25~26</td><td>규칙 파일, Git 절차 스킬</td></tr>
+          <tr><td>기획·설계</td><td>백엔드 기술 스택(FastAPI+SQLite) 확정</td><td>11/25~27</td><td>기술 선택 기록</td></tr>
+          <tr><td>AI 모듈</td><td>OCR 비교 실험, CLOVA OCR+RapidFuzz 구축</td><td>11/26~27</td><td>OCR 엔진 결정 기록</td></tr>
+          <tr><td>AI 에이전트</td><td>의약품 등록 에이전트</td><td>11/27~30</td><td>PR #15</td></tr>
+          <tr><td>AI 에이전트</td><td>건강기능식품 등록 에이전트</td><td>11/30~12/01</td><td>PR #21</td></tr>
+          <tr><td>AI 에이전트</td><td>복약 코디네이터 에이전트·복약 알람</td><td>12/01~02</td><td>PR #35</td></tr>
+          <tr><td>고도화</td><td>놓친 약 회수(90→55), 후보 선택 팝업</td><td>12/02~04</td><td>PR #37, #39, #47</td></tr>
+          <tr><td>고도화</td><td>전체 코드 모듈화 리팩터링</td><td>12/07~08</td><td>PR #54, #56, #58</td></tr>
+          <tr><td>검증·발표</td><td>성능 평가, 기능흐름도 1-5와 명세 마무리</td><td>12/01~09</td><td>실험 보고서, PR #50</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 4. 작업 과정 -->
+    <section class="card">
+      <h2>작업 과정</h2>
+      <ol class="timeline">
+        <li><time>11/25</time>기능흐름도와 README로 범위를 정하고, 사람과 AI 도구가 함께 따르는 Git·명세 규칙을 만들었습니다.</li>
+        <li><time>11/26</time>실제 약봉투는 개인정보 때문에 5장만 모을 수 있었습니다. 그래서 합성 약봉투 생성기를 만들어 정답표가 붙은 사진 1,843장으로 OCR 엔진을 비교했습니다.</li>
+        <li><time>11/27</time>자체 OCR(PaddleOCR)이 조정 후에도 약 3개 중 1개를 놓쳐 외부 OCR로 전환했습니다. 같은 표본 비교로 CLOVA OCR을 골랐습니다.</li>
+        <li><time>11/27~30</time>의약품 등록 에이전트와 인식 API를 구현했습니다.</li>
+        <li><time>11/30~12/01</time>건강기능식품 박스 앞·뒷면 인식과 공식 DB 조회, 해외 제품 라벨 번역을 구현했습니다.</li>
+        <li><time>12/01~02</time>얼굴·복용 동작 판정을 받아 재안내·재시도·사람 확인을 정하는 복약 코디네이터와 알람 스케줄러를 만들었습니다.</li>
+        <li><time>12/02~04</time>어디에도 나타나지 않던 약 90개의 원인을 분석해 55개로 줄이고, 확인 필요 후보를 팝업창에서 고르게 바꿨습니다.</li>
+        <li><time>12/07~09</time>긴 함수를 처리 단계별로 나누는 리팩터링과 명세·기능흐름도 최종본을 마무리했습니다.</li>
+      </ol>
+    </section>
+
+    <!-- 5. 핵심 작업 ① 의약품 등록 에이전트 -->
+    <section class="card">
+      <h2>핵심 작업 ① 약봉투 인식·의약품 등록 에이전트</h2>
+      <p>약봉투 사진 한 장을 올리면 약 이름을 읽고, 식약처 공식 품목과 대조하고, 확정한 약의 효능·용법을 붙여 등록 초안을 만듭니다.</p>
+      <div class="flow-steps">
+        <span>사진 검사</span><i>→</i>
+        <span>CLOVA OCR</span><i>→</i>
+        <span>식약처 42,719품목 규칙 대조</span><i>→</i>
+        <span>확정 약 효능·용법 조회</span><i>/</i>
+        <span>애매한 줄 Qwen 후보 제안</span><i>→</i>
+        <span class="human">관리자 확인</span>
+      </div>
+      <h3>원칙: AI는 제안만, 확정은 규칙이 합니다</h3>
+      <ul>
+        <li>1위 후보가 95점 이상이고, 2위와 3점 이상 차이 나고, 함량·제형까지 하나로 좁혀질 때만 자동 확정합니다.</li>
+        <li>로컬 Qwen3.5-4B에 확정을 맡겨 보니 50줄 중 5줄을 틀리게 확정했습니다. 이 측정을 근거로 AI 역할을 후보 제안으로 제한했습니다.</li>
+        <li>약을 하나 놓치면 관리자가 추가하면 되지만, 틀린 약이 등록되면 어르신이 잘못된 복약 안내를 받습니다. 그래서 '틀리지 않기'를 1순위로 두었습니다.</li>
+      </ul>
+      <h3>OCR 엔진 비교 (합성 약봉투 143장, 정답 545품목)</h3>
+      <table class="detail-table">
+        <thead><tr><th>엔진</th><th class="num">재현율</th><th class="num">틀린 확정</th></tr></thead>
+        <tbody>
+          <tr class="pick"><td>CLOVA OCR, 신뢰도 하한 0.85 (채택)</td><td class="num">411/545 (75.4%)</td><td class="num">0</td></tr>
+          <tr><td>CLOVA OCR, 신뢰도 하한 0.93</td><td class="num">379/545 (69.5%)</td><td class="num">0</td></tr>
+          <tr><td>PaddleOCR GPU</td><td class="num">352/545 (64.6%)</td><td class="num">0</td></tr>
+        </tbody>
+      </table>
+      <p class="detail-note">회전 사진을 빼면 CLOVA 재현율은 83.6%입니다. 수치는 합성 사진 기준이며, 실제 약봉투 검증은 남아 있습니다.</p>
+      <figure class="detail-figure">
+        <a href="images/jikyeoyo/medicine-register.png" target="_blank" rel="noopener" aria-label="의약품 등록 시연 화면 원본 크기로 보기">
+          <img src="images/jikyeoyo/medicine-register.png" width="1920" height="1080" loading="lazy" alt="의약품 등록 관리 화면. 확정 품목 2건은 식약처 품목 코드, 성분, 용법, 효능과 함께 신규 등록 버튼이 보이고, 아래 확인 필요 항목 1건에는 신뢰도 83% 표시와 후보를 직접 골라 달라는 안내가 보인다.">
+        </a>
+        <figcaption>약봉투 인식 결과. 분명히 일치한 약 2건은 식약처 허가 정보와 함께 확정 품목에 오르고, 신뢰도 83%인 줄은 확인 필요 항목으로 남아 관리자가 고릅니다.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 6. 핵심 작업 ② 건강기능식품 등록 에이전트 -->
+    <section class="card">
+      <h2>핵심 작업 ② 건강기능식품 등록 에이전트</h2>
+      <p>건강기능식품은 약봉투가 아니라 제품 박스로 들어옵니다. 앞면에는 제품명, 뒷면에는 신고번호·원료·주의사항이 있고, 해외 직구 제품은 국내 공식 DB에 없습니다.</p>
+      <div class="flow-steps">
+        <span>앞·뒷면 가로 병합</span><i>→</i>
+        <span>CLOVA OCR 1회</span><i>→</i>
+        <span>좌표로 앞·뒷면 분리</span><i>→</i>
+        <span>신고번호 → C003 46,567건 조회</span><i>→</i>
+        <span>없으면 라벨 정리·번역 초안</span><i>→</i>
+        <span class="human">관리자 확인</span>
+      </div>
+      <ul>
+        <li>두 사진을 한 장으로 병합해 OCR 호출을 2회에서 1회로 줄였습니다.</li>
+        <li>병합 방향을 세로에서 가로로 바꾸자 뒷면 작은 글씨 재현율이 15.0%에서 91.8%로 올랐습니다. 성능이 낮던 8건으로 비교한 값입니다.</li>
+        <li>OCR이 신고번호 한 자리를 잘못 읽어 다른 제품이 조회된 사례가 있었습니다. 제품명·업소명이 90점 이상 일치할 때만 확정하도록 바꿔 막았습니다.</li>
+        <li>공식 정보가 없는 해외 제품은 원료명 대응표 73행과 Qwen 번역으로 한국어 초안을 만들고, 원문을 함께 보존합니다.</li>
+      </ul>
+      <table class="detail-table">
+        <thead><tr><th>합성 박스 40건</th><th class="num">확정</th><th class="num">확인 필요</th><th class="num">틀린 확정</th></tr></thead>
+        <tbody><tr class="pick"><td>국내 신고 제품 30건 + 해외 제품 10건</td><td class="num">23</td><td class="num">17</td><td class="num">0</td></tr></tbody>
+      </table>
+    </section>
+
+    <!-- 7. 문제 해결 사례 -->
+    <section class="card">
+      <h2>문제 해결: 어디에도 안 뜨는 약 90개</h2>
+      <dl class="story">
+        <dt>증상</dt>
+        <dd>합성 약봉투 98장의 정답 375개 중 90개가 자동 확정에도, 확인 필요 목록에도 나타나지 않았습니다. 관리자는 약이 빠졌다는 사실을 화면에서 알 수 없었습니다.</dd>
+        <dt>첫 가설과 실패</dt>
+        <dd>"글자 위치(같은 열)로 판정을 보완하면 된다"고 보고 실험했지만, 되찾은 약은 0개였습니다.</dd>
+        <dt>원인 재분석</dt>
+        <dd>놓친 90개를 하나씩 분류하니 94%(85개)가 OCR 신뢰도 0.85 미만이라 대조 전에 빠진 줄이었습니다. 이 줄들은 확정된 약과 거의 같은 열에 있었습니다(가로 거리 중앙값 0.19줄 높이, 그 밖의 줄은 10.19).</dd>
+        <dt>해결</dt>
+        <dd>신뢰도가 낮아도 확정된 약과 같은 열에 있으면 다시 대조해 확인 필요 목록에만 올립니다. 자동 확정 규칙은 바꾸지 않았고, 잘못 읽은 글자가 용법에 섞이지 않도록 용법 추출에서도 뺐습니다. 허용 거리·신뢰도 하한·최소 점수는 조합별로 측정해 정했습니다.</dd>
+        <dt>결과</dt>
+        <dd><strong>놓친 약 90개 → 55개, 틀린 확정은 계속 0건.</strong> 되살린 줄의 1위 후보는 모두 정답이었습니다.</dd>
+      </dl>
+    </section>
+
+    <!-- 8. 복약 코디네이터 -->
+    <section class="card">
+      <h2>핵심 작업 ③ 복약 코디네이터 에이전트와 복약 알람</h2>
+      <p>얼굴 인식과 복용 동작 인식 결과를 받아 다음 행동을 정하는 규칙 기반 에이전트입니다. 모델을 직접 부르지 않고, 판정만 한곳에 모았습니다.</p>
+      <ul>
+        <li>얼굴: 같은 사람이 3프레임 연속 일치하면 후보로 확정하고, 실패하면 정면 응시를 1회 재안내한 뒤 요양보호사 확인(HITL)으로 넘깁니다.</li>
+        <li>복용 동작: 규칙과 비전 AI가 모두 '복용'이라고 하고 자동 완료가 켜져 있을 때만 바로 완료합니다. 기본값은 관리자 승인 대기이고, 모델 오류는 재시도 후 사람에게 넘깁니다.</li>
+        <li>재시도·재안내 상한은 변경 불가 정책값으로 분리해 테스트로 고정했습니다.</li>
+        <li>알람 스케줄러는 30초마다 복약 시각을 확인하고, 마감 10분이 지나도 오지 않으면 '미방문'으로 기록합니다.</li>
+      </ul>
+      <div class="detail-figure-pair">
+        <figure class="detail-figure">
+          <a href="images/jikyeoyo/kiosk-success.png" target="_blank" rel="noopener" aria-label="키오스크 복약 완료 화면 원본 크기로 보기">
+            <img src="images/jikyeoyo/kiosk-success.png" width="1220" height="700" loading="lazy" alt="온이 키오스크 복약 완료 화면. 캐릭터 온이가 박수를 치며 약 복용이 확인되었다고 안내하고, 3초 뒤 다음 어르신 확인으로 돌아간다는 문구와 지금 바로 다음 어르신 버튼이 보인다.">
+          </a>
+          <figcaption>복용 확인 성공. 온이가 칭찬 안내를 한 뒤 3초 후 다음 어르신으로 넘어갑니다.</figcaption>
+        </figure>
+        <figure class="detail-figure">
+          <a href="images/jikyeoyo/kiosk-fail.png" target="_blank" rel="noopener" aria-label="키오스크 복용 실패 화면 원본 크기로 보기">
+            <img src="images/jikyeoyo/kiosk-fail.png" width="1220" height="700" loading="lazy" alt="온이 키오스크 복용 실패 화면. 온이가 잠시 기다리면 선생님이 확인해 드린다고 안내하고, 오른쪽에 복용 예정 약과 로사르탄·코엔자임Q10 병용 주의, 복용실패 표시, 요양보호사 복용 확인 완료 버튼이 보인다.">
+          </a>
+          <figcaption>복용 확인 실패. 어르신께 기다려 달라고 안내하고 요양보호사 확인(HITL)으로 넘깁니다.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 9. 기술 판단 -->
+    <section class="card">
+      <h2>측정으로 내린 기술 판단</h2>
+      <table class="detail-table">
+        <thead><tr><th>결정</th><th>근거</th></tr></thead>
+        <tbody>
+          <tr><td>자체 OCR 중단, 외부 OCR 전환</td><td>PaddleOCR 조정 후 재현율 65.3~69.7%. 남은 기간에 누락을 줄이기 어렵다고 판단</td></tr>
+          <tr><td>CLOVA OCR 채택</td><td>같은 조건에서 재현율 62.9% → 68.0%, -90° 회전 사진 2.9% → 42.6%, 틀린 확정 모두 0</td></tr>
+          <tr><td>실험은 GPU로</td><td>PaddleOCR 사진당 CPU 14.7초 → GPU 0.14초, 읽은 글자는 동일</td></tr>
+          <tr><td>로컬 소형 모델 Qwen3.5-4B</td><td>OCR 글자를 외부로 보내지 않음, GPU 메모리 약 3.4GB로 장비 조건 충족</td></tr>
+          <tr><td>개인정보 보호</td><td>합성 자료로 실험, 실제 사진은 자동 가림 사본을 사람이 승인한 뒤에만 외부 전송</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 10. 협업 -->
+    <section class="card">
+      <h2>협업 방식</h2>
+      <p>4명이 15일 동안 Claude Code·Codex 같은 AI 코딩 도구와 함께 일했습니다. 팀장으로서 규칙을 <code>AGENTS.md</code> 한 파일에 모아 사람과 AI가 같은 규칙을 따르게 했습니다.</p>
+      <div class="flow-steps">
+        <span>이슈</span><i>→</i><span>브랜치</span><i>→</i><span>PR</span><i>→</i><span class="human">팀원 승인</span><i>→</i><span>병합</span>
+      </div>
+      <ul>
+        <li>main 직접 푸시·강제 푸시 금지, API 키·얼굴 데이터 커밋 금지</li>
+        <li>AI도 이슈·푸시·PR·병합 전에는 반드시 사람에게 확인</li>
+        <li>결정 기록 8건, AI 명세 9건, API 명세 4건, DB 명세 1건을 같은 틀로 남겨 서로의 모듈을 바로 이해할 수 있게 함</li>
+      </ul>
+    </section>
+
+    <!-- 11. 한계와 다음 단계 -->
+    <section class="card">
+      <h2>한계와 다음 단계</h2>
+      <ul>
+        <li>등록 인식 수치는 대부분 합성 사진 기준입니다. 실제 약봉투 검증이 남아 있습니다.</li>
+        <li>90°·-90° 회전 사진의 재현율이 낮습니다. 촬영 단계의 방향 보정이 필요합니다.</li>
+        <li>건강기능식품 표본은 40건으로 작습니다.</li>
+        <li>다음 단계: 후보 제안 모델 4B와 9B 비교, 놓친 약을 더 줄이는 재대조 기준 개선</li>
+      </ul>
+    </section>
+
+    <!-- 12. 배운 점 (본인 말로 다듬어 쓰기를 권장) -->
+    <section class="card">
+      <h2>배운 점</h2>
+      <ul>
+        <li><strong>무엇을 지킬지 먼저 정하기.</strong> 재현율보다 '틀린 확정 0'을 먼저 정하니, 기준값과 AI의 역할을 고를 때 판단이 흔들리지 않았습니다.</li>
+        <li><strong>가설보다 측정.</strong> 첫 가설이 틀렸을 때 실패 데이터를 다시 분류해 진짜 원인(신뢰도 미달)을 찾았습니다.</li>
+        <li><strong>AI와 협업하는 규칙.</strong> AI 도구가 코드를 쓰는 팀일수록 규칙 파일과 명세가 팀의 공통 언어가 된다는 것을 확인했습니다.</li>
+      </ul>
+    </section>
+
+    <div class="page-return">
+      <a href="portfolio.html" class="back-link">&larr; 포트폴리오로 돌아가기</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 algethi97. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
