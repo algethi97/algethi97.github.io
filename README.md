@@ -24,7 +24,7 @@
 엄선된 7개의 주요 프로젝트를 01~07 번호 목록으로 소개하며, 각 저장소·상세 페이지·게임 플레이 링크를 제공합니다:
 1. **💊 지켜요 - AI 스마트 복약관리 시스템 (4인 팀)**: 주간보호센터 어르신의 복약을 얼굴·음성·복용 동작 인식으로 확인하는 관리자 대시보드·키오스크 시스템. 약봉투·건강기능식품 등록 AI 파이프라인, 복약 코디네이터 에이전트 담당. 팀 저장소가 비공개라 상세 페이지(`project-jikyeoyo.html`)로 연결 (`Python`, `FastAPI`, `CLOVA OCR`, `Ollama (Qwen3.5-4B)`, `공공데이터 API`, `SQLite`, `pytest`)
 2. **🌐 Personal Portfolio Website**: HTML5, CSS3, JavaScript만을 활용하여 구현한 데스크테리어 반응형 웹사이트
-3. **🛡️ SafeJeonse (세이프전세)**: 공공데이터(실거래가 8종·건축물대장·공시가격) 실시간 교차 검증 및 매물 탐색부터 계약, 거주, 만기·퇴거까지 8 Core Moments 임대차 전 생애주기를 보호하는 청년 주거 안심 통합 플랫폼 (`Python`, `Streamlit`, `SQLite`, `Pandas`, `Folium`, `Plotly`, `OpenAI API`)
+3. **🛡️ SafeJeonse(세이프전세) - 임대차 전 과정 관리 서비스 (2인 팀)**: 매물 탐색부터 계약, 거주, 퇴거·정산까지 8단계 기록을 잇는 전월세 웹 서비스. 데이터 분석·UI/UX 담당. 팀 저장소가 비공개라 상세 페이지(`project-safejeonse.html`)로 연결 (`Python`, `Streamlit`, `SQLite`, `Pandas`, `Folium`, `Plotly`, `OpenAI API`)
 4. **🍊 만다린 게임 (Mandarin Puzzle)**: 사과게임(Fruit Box)을 모티브로 제작한 17×10 드래그 웹 퍼즐 게임. Web Audio API 기반 Pop 사운드 신디사이저, 120초 타이머, Supabase Cloud DB 연동 실시간 Top 5 명예의 전당 (`HTML5`, `CSS3`, `JavaScript`, `Web Audio API`, `Supabase`)
 5. **⚾ KBO 야구 AI 브리핑 & 구장 기상 분석**: 네이버 스포츠 뉴스 크롤링, OpenAI LLM 심층 보고서 자동 생성, 기상청 API 연동 11개 구장 실시간 기상 및 우천 취소 지수 분석 데스크톱 플랫폼 (`Python`, `pywebview`, `OpenAI API`, `Pandas`)
 6. **🏠 NaJakHome - 풀스택 반응형 웹 서비스**: FastAPI & ngrok 기반 풀스택 웹 플랫폼. 비동기 실시간 방명록(SQLite/허니팟), 개인정보 보호 사진 갤러리(EXIF GPS 위치 영구 삭제 & 2048px 리사이징), 원클릭 런처 (`Python`, `FastAPI`, `SQLite`, `Pillow`, `ngrok`)
@@ -59,6 +59,7 @@ algethi97.github.io/
 ├── about.html                 # 자기소개 페이지
 ├── portfolio.html             # 프로젝트 포트폴리오 (01~07 번호 목록)
 ├── project-jikyeoyo.html      # 「지켜요」 프로젝트 상세 페이지 (시연 화면 4장 포함)
+├── project-safejeonse.html    # 「SafeJeonse」 프로젝트 상세 페이지 (화면 4장 포함)
 ├── guestbook.html             # 실시간 방명록 페이지
 ├── game.html                  # 만다린 퍼즐 웹게임 페이지
 ├── script.js                  # 공통 인터랙션 (데스크 줌인/줌아웃, 시네마틱 워프)
@@ -79,6 +80,7 @@ algethi97.github.io/
 │   ├── desk-bg-noir.svg       # 사용하지 않는 벡터 시안
 │   ├── GPT_Gen.png            # 보존 중인 이전 데스크테리어 배경
 │   ├── jikyeoyo/              # 「지켜요」 상세 페이지 시연 화면 4장
+│   ├── safejeonse/            # 「SafeJeonse」 상세 페이지 화면 4장
 │   ├── mandarin.png           # 만다린 퍼즐 귤 일러스트
 │   └── mandarin_slice_bg.png  # 보존 중인 감귤 이미지
 └── README.md                  # 프로젝트 종합 가이드 문서
@@ -95,6 +97,12 @@ algethi97.github.io/
 ---
 
 ## 📜 버전 이력 (Changelog)
+
+### `v1.8.0` (2026-12-30)
+- **Feature**: `SafeJeonse(세이프전세)` 상세 페이지 `project-safejeonse.html` 추가
+  - 포트폴리오 카드의 비공개 저장소 링크를 상세 페이지 링크로 교체하고 기간·담당·성과를 반영
+  - 홈·전세위험 지도·퇴거 준비·명도 정산 화면 4장 추가 (`images/safejeonse/`)
+- **Docs**: `README.md` 프로젝트 목록과 구조 갱신
 
 ### `v1.7.0` (2026-12-11)
 - **Feature**: 포트폴리오 신규 프로젝트 `지켜요 - AI 스마트 복약관리 시스템` 추가

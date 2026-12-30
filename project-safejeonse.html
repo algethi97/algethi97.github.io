@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeJeonse(세이프전세) - 임대차 전 과정 관리 서비스 | algethi97</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    /* 상세페이지 전용 보조 스타일: project-jikyeoyo.html과 같은 규칙, 기존 색 변수만 사용 */
+    .detail-meta { width: 100%; border-collapse: collapse; margin: 0.5rem 0 0; font-size: 15px; }
+    .detail-meta th, .detail-meta td,
+    .detail-table th, .detail-table td { border-bottom: 1px solid var(--line); padding: 0.6rem 0.5rem; text-align: left; vertical-align: top; }
+    .detail-meta th { width: 7.5rem; color: var(--muted); font-weight: 500; white-space: nowrap; }
+    .detail-table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1rem; font-size: 14px; }
+    .detail-table thead th { border-bottom: 2px solid var(--black); font-weight: 600; }
+    .detail-table .num { text-align: right; white-space: nowrap; }
+    .flow-steps { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.75rem 0 1rem; font-size: 14px; }
+    .flow-steps span { border: 1px solid var(--black); padding: 0.3rem 0.6rem; background: var(--paper); }
+    .flow-steps i { font-style: normal; color: var(--muted); }
+    .story { border-left: 3px solid var(--black); padding: 0.25rem 0 0.25rem 1rem; margin: 1rem 0; }
+    .story dt { font-weight: 600; margin-top: 0.5rem; }
+    .story dd { margin: 0.15rem 0 0; color: var(--ink); }
+    .detail-note { font-size: 13px; color: var(--muted); margin-top: 0.5rem; }
+    .card h3 { margin: 1.5rem 0 0.5rem; }
+    .card ul { padding-left: 1.2rem; }
+    .card li { margin: 0.25rem 0; }
+    .detail-figure { margin: 1rem 0; }
+    .detail-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .detail-figure a { display: block; }
+    .detail-figure a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .detail-figure figcaption { font-size: 13px; color: var(--muted); margin-top: 0.3rem; }
+    .detail-figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .detail-figure-pair .detail-figure { margin: 0; }
+    @media (max-width: 640px) { .detail-table { font-size: 13px; } .detail-meta th { width: 5.5rem; } .detail-figure-pair { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body class="standalone-page">
+
+  <!-- 상단 네비게이션 헤더 (portfolio.html과 같은 구조, 포트폴리오 탭 활성) -->
+  <header class="nav-header">
+    <div class="nav-inner">
+      <a href="index.html" class="home-button" aria-label="홈페이지로 돌아가기" title="홈페이지로 돌아가기">
+        <svg class="home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+      </a>
+      <div class="tabs-container">
+        <nav class="tabs-grid four-tabs">
+          <a href="about.html" class="tab-item" id="tab-about"><span class="tab-emoji">👤</span> 자기소개</a>
+          <a href="portfolio.html" class="tab-item active" id="tab-portfolio"><span class="tab-emoji">💼</span> 포트폴리오</a>
+          <a href="guestbook.html" class="tab-item" id="tab-guestbook"><span class="tab-emoji">📝</span> 방명록</a>
+          <a href="game.html" class="tab-item" id="tab-game"><span class="tab-emoji">🍊</span> 만다린 게임</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1 class="page-title">SafeJeonse(세이프전세) - 임대차 전 과정 관리 서비스</h1>
+      <p class="page-subtitle">처음 찾는 집부터 마지막 열쇠까지. 매물 확인·계약·입주·수선·갱신·퇴거·정산 기록을 한 계약으로 잇는 전월세 웹 서비스입니다.</p>
+    </div>
+
+    <!-- 1. 프로젝트 카드: 화면·기간·팀과 담당·기술·내용·성과·링크 -->
+    <section class="card">
+      <h2>프로젝트 요약</h2>
+      <figure class="detail-figure">
+        <a href="images/safejeonse/home.png" target="_blank" rel="noopener" aria-label="홈 대시보드 화면 원본 크기로 보기">
+          <img src="images/safejeonse/home.png" width="1920" height="1080" alt="SafeJeonse 홈 대시보드. 매물 탐색부터 명도·정산까지 8단계가 화살표로 이어진 여정 맵과 완료한 단계 3/8, 현재 단계인 입주에서 이어서 할 일 세 가지가 보인다.">
+        </a>
+        <figcaption>홈 대시보드. 계약이 지금 어느 단계인지, 다음에 무엇을 해야 하는지 보여 줍니다. 화면 속 계약은 예시 데이터입니다.</figcaption>
+      </figure>
+      <table class="detail-meta">
+        <tr><th>기간</th><td>2026.09.23 ~ 2026.10.02 (추석 연휴 포함, 본 개발은 9.28부터 5일)</td></tr>
+        <tr><th>팀 · 담당</th><td>2명 | <strong>데이터 분석 · UI/UX</strong> (실거래가 수집·분석, 위험 지도, 공적장부 진단, 전체 화면, 안내 챗봇)</td></tr>
+        <tr><th>문제</th><td>시세·건축물대장·계약 기록이 여러 곳에 흩어져, 처음 계약하는 사람은 위험 신호와 다음 할 일을 놓치기 쉽습니다.</td></tr>
+        <tr><th>시도</th><td>깡통전세 위험 분석으로 시작했습니다. 전국 읍·면·동 경계 원본은 34.6MB라 지도 첫 화면에 쓰기에는 무거웠습니다.</td></tr>
+        <tr><th>최종</th><td>지도를 <strong>2단계로 나눠 읽게</strong> 바꾸고, 범위를 계약 전 진단에서 퇴거·정산까지 넓혀 <strong>8단계 + 미해결 대응</strong> 화면으로 완성했습니다.</td></tr>
+        <tr><th>성과</th><td>지도 첫 화면 경계 데이터 <strong>34.6MB → 1.1MB</strong>, 읽기 시간 <strong>576ms → 17ms</strong> (측정 조건은 아래)</td></tr>
+        <tr><th>링크</th><td>팀 저장소가 비공개라 이 페이지에 화면과 과정을 정리했습니다.</td></tr>
+      </table>
+      <div class="skills-tags" style="margin-top:1rem">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">Streamlit</span>
+        <span class="skill-tag">SQLite</span>
+        <span class="skill-tag">Folium</span>
+        <span class="skill-tag">Plotly</span>
+        <span class="skill-tag">공공데이터 API</span>
+        <span class="skill-tag">OpenAI API</span>
+      </div>
+    </section>
+
+    <!-- 2. 내가 한 일 -->
+    <section class="card">
+      <h2>2명 중 내가 한 일</h2>
+      <table class="detail-table">
+        <thead><tr><th>담당</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>나: 데이터</td><td>국토교통부 실거래가 API 8종 수집, 주택 유형 5종의 거래 통계와 전세가율 계산, 전국 경계 데이터 전처리</td></tr>
+          <tr><td>나: 진단</td><td>건축물대장 용도·위반 표기 판독, 공시가격 126% 보증 기준선 계산</td></tr>
+          <tr><td>나: 화면·챗봇</td><td>홈과 단계별 화면 구현, 공통 디자인, 앱 안내 문서를 근거로 답하는 챗봇 연동</td></tr>
+          <tr><td>팀원</td><td>주택임대차보호법 권리 분석, 방어 특약과 DB 설계, 서비스 기획·화면 시안, 발표자료</td></tr>
+        </tbody>
+      </table>
+      <p class="detail-note">발표일(10.02)까지 병합 커밋을 뺀 103건 중 81건을 작성했습니다.</p>
+    </section>
+
+    <!-- 3. 핵심 작업: 지도 -->
+    <section class="card">
+      <h2>핵심 작업: 전국 전세위험 지도를 가볍게</h2>
+      <dl class="story">
+        <dt>문제</dt>
+        <dd>전국 읍·면·동 경계가 한 파일(34.6MB)에 들어 있어, 전국 지도만 볼 때도 모든 동의 경계를 읽어야 했습니다.</dd>
+        <dt>시도</dt>
+        <dd>동 경계를 시·군·구별 253개 파일로 나누고, 첫 화면은 시·군·구 252개 경계로 그렸습니다.</dd>
+        <dt>한계</dt>
+        <dd>파일을 나눈 뒤에도 전국 화면에 어느 단위까지 보여 줄지 정해야 했습니다. 구를 합친 시·군 163개 외곽선도 만들어 적용해 봤습니다.</dd>
+        <dt>최종</dt>
+        <dd>첫 화면은 <strong>시·도 17개 경계</strong>만 그리고, 시·군·구를 고르면 그 지역의 동 파일 하나만 읽습니다. 한 번 읽은 파일은 캐시에 둡니다.</dd>
+      </dl>
+      <table class="detail-table">
+        <thead><tr><th>읽는 데이터</th><th class="num">크기</th><th class="num">읽기 시간</th></tr></thead>
+        <tbody>
+          <tr><td>전: 전국 읍·면·동 원본을 통째로</td><td class="num">34.6MB</td><td class="num">576ms</td></tr>
+          <tr><td>후: 첫 화면(시·도 지도 0.55MB + 지역 선택 목록 0.57MB)</td><td class="num">1.1MB</td><td class="num">17ms</td></tr>
+          <tr><td>후: 지역 선택(253개 파일 중앙값)</td><td class="num">0.10MB</td><td class="num">1.6ms</td></tr>
+        </tbody>
+      </table>
+      <p class="detail-note">측정 조건: 개인 PC, Python 3.14, 캐시 없이 JSON 파일을 읽어 해석하는 시간의 중앙값(파일별 5~15회 반복, 2026.12.30 재측정). 브라우저가 지도를 그리는 시간은 포함하지 않습니다.</p>
+      <figure class="detail-figure">
+        <a href="images/safejeonse/risk-map.png" target="_blank" rel="noopener" aria-label="전세위험 지도 화면 원본 크기로 보기">
+          <img src="images/safejeonse/risk-map.png" width="1100" height="710" loading="lazy" alt="전국 전세위험 지도 화면. 위에 전세가율이 높은 지역 다섯 곳, 가운데에 시도·시군구·읍면동·주택유형 필터, 아래에 위험도별로 색칠한 전국 지도와 거래 종류·주택 유형별 거래량 차트가 보인다.">
+        </a>
+        <figcaption>01단계 매물 탐색 화면. 필터로 지역을 좁히면 해당 지역의 동 경계만 불러옵니다. 개별 건물 순위표는 잘라 냈습니다.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 4. 계약 뒤까지 잇기 -->
+    <section class="card">
+      <h2>계약 뒤까지 이어지는 기록</h2>
+      <p>입주 때 찍은 사진이 퇴거 때 비교 기준이 되고, 거주 중 수선 기록도 같은 공간에 이어집니다.</p>
+      <div class="flow-steps">
+        <span>01 매물 탐색</span><i>→</i>
+        <span>02 안전 확인·계약</span><i>→</i>
+        <span>03 잔금·인도</span><i>→</i>
+        <span>04 입주</span><i>→</i>
+        <span>05 거주·수선</span><i>→</i>
+        <span>06 갱신·종료</span><i>→</i>
+        <span>07 퇴거 준비</span><i>→</i>
+        <span>08 명도·정산</span><i>/</i>
+        <span>09 미해결 대응</span>
+      </div>
+      <div class="detail-figure-pair">
+        <figure class="detail-figure">
+          <a href="images/safejeonse/moveout.png" target="_blank" rel="noopener" aria-label="퇴거 준비 화면 원본 크기로 보기">
+            <img src="images/safejeonse/moveout.png" width="1920" height="1080" loading="lazy" alt="퇴거 준비 화면. 거실의 입주 기준 사진과 현재 사진이 나란히 있고, 아래에 거실창 유리 수선 전후 사진, 오른쪽에 짐 반출·보증금 반환·새 집 잔금 시각이 보인다.">
+          </a>
+          <figcaption>07 퇴거 준비. 입주·현재 사진을 나란히 비교하고, 보증금 반환 시각이 새 집 잔금보다 늦으면 경고합니다. 사진은 합성 예시입니다.</figcaption>
+        </figure>
+        <figure class="detail-figure">
+          <a href="images/safejeonse/settlement.png" target="_blank" rel="noopener" aria-label="명도·정산 화면 원본 크기로 보기">
+            <img src="images/safejeonse/settlement.png" width="1920" height="1080" loading="lazy" alt="명도·정산 화면. 보증금 1억 9,000만원 입금이 대출 상환 1억원, 공과금, 잔여금으로 나뉘는 흐름도와 임차인·임대인·은행별 당일 할 일이 보인다.">
+          </a>
+          <figcaption>08 명도·정산. 실제 입금액이 대출 상환·공과금·잔여금으로 나뉘는 흐름을 보여 줍니다.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 5. 기술을 쓴 곳 -->
+    <section class="card">
+      <h2>기술별로 맡긴 일</h2>
+      <table class="detail-table">
+        <thead><tr><th>기술</th><th>쓴 곳과 판단</th></tr></thead>
+        <tbody>
+          <tr><td>Streamlit</td><td>데이터 처리와 화면을 Python으로 함께 작성했습니다. 사진을 올리면 화면이 끝없이 다시 실행되는 문제가 있어, 업로드 뒤 입력 칸을 새로 만드는 방식으로 막았습니다.</td></tr>
+          <tr><td>SQLite</td><td>공공 API의 하루 호출 한도를 아끼려고 원본 응답과 지역별 통계를 저장해 다시 씁니다. 사용자의 계약·사진 기록도 여기에 둡니다.</td></tr>
+          <tr><td>Folium · Plotly</td><td>Folium은 경계 지도, Plotly는 거래 통계와 자금 흐름 차트에 썼습니다.</td></tr>
+          <tr><td>공공데이터 API</td><td>실거래가 8종, 건축물대장, 상업용 실거래가, 브이월드 주소·공시가격을 연결했습니다.</td></tr>
+          <tr><td>OpenAI API</td><td>현재 화면과 관련된 앱 안내 문서 부분을 골라 함께 보냅니다. 개별 계약의 안전이나 법률 판단은 하지 않도록 지시했습니다.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 6. 한계와 다음 단계 -->
+    <section class="card">
+      <h2>한계와 다음 단계</h2>
+      <ul>
+        <li><strong>전세가율은 참고값입니다.</strong> 지역·단지의 평균 전세가를 평균 매매가로 나눈 값이라 면적과 표본 수 차이를 보정하지 못했고, 일부 지역은 100%를 넘습니다. 면적당 가격과 최소 거래 수 기준이 필요합니다.</li>
+        <li>매매나 전세 거래가 없는 곳은 정해진 비율로 추정합니다. 실측값과 추정값을 화면에서 더 분명히 나눠야 합니다. 단독·다가구주택은 전국 차트에서 전세가율이 0%로 나와 수정이 필요합니다.</li>
+        <li>건축물대장 조회에 실패했을 때 '정상' 대신 '확인 불가'로 표시하도록 고쳐야 합니다.</li>
+        <li>등기부는 자동으로 조회하지 않습니다. 소유자 확인은 사용자가 서류를 직접 대조하도록 안내합니다.</li>
+        <li>발표 뒤 "대시보드에 기능이 너무 많다"는 평가가 있었습니다. 스크롤 없이 필요한 것만 보는 화면으로 줄이는 것이 다음 과제입니다.</li>
+      </ul>
+    </section>
+
+    <div class="page-return">
+      <a href="portfolio.html" class="back-link">&larr; 포트폴리오로 돌아가기</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 algethi97. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
