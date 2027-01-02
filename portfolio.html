@@ -53,6 +53,49 @@
 
     <!-- 프로젝트 번호 목록 -->
     <ol class="project-list">
+      <!-- 프로젝트: 사야 클럽 (사회인 야구팀 대시보드, 1인 개발) -->
+      <li class="project-card">
+        <article class="project-body">
+          <h3>사야 클럽 - 사회인 야구팀 대시보드 (1인 개발)</h3>
+          <p>사회인 야구팀이 날씨, 일정, 포지션, 영상, 장비, 공지를 한곳에서 보는 팀 대시보드입니다(2026.12.14~2027.01.01, 계속 개발 중). 주간·야간 경기장 이미지에 마스크 픽셀만 다시 칠해 팀 색을 입히고, 24개 DB 표 전체에 행 단위 보안(RLS)을 적용했습니다. 기상청 단기·중기예보를 이어 7일 구장 날씨를 보여 주며, 서버 기능은 Supabase Edge Function에 모았습니다.</p>
+          <div class="skills-tags">
+            <span class="skill-tag">React 19</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">Vite</span>
+            <span class="skill-tag">Supabase</span>
+            <span class="skill-tag">카카오 로그인</span>
+            <span class="skill-tag">기상청 API</span>
+            <span class="skill-tag">Vercel</span>
+          </div>
+          <div class="project-actions">
+            <a href="project-saya-club.html" class="btn">자세히 보기 &rarr;</a>
+            <a href="https://saya-club-kor.vercel.app/" class="btn" target="_blank" rel="noopener noreferrer">서비스 바로가기</a>
+          </div>
+          <p>팀 화면은 카카오 로그인이 필요합니다.</p>
+        </article>
+      </li>
+
+      <!-- 프로젝트: 숫자야구 (GRAND HITTER, 1인 개발) -->
+      <li class="project-card">
+        <article class="project-body">
+          <h3>숫자야구 (GRAND HITTER) - 야구 추리 웹게임 (1인 개발)</h3>
+          <p>4자리 숫자야구를 투수와 타자의 대결로 바꾼 추리 게임입니다(2026.12.28~12.31). 5개 리그 10개 스테이지와 피치클락, 블라인드·시프트 규칙을 넣었고, 정보량에 맞춰 점수를 설계했습니다. 회원 경기는 DB 함수에서 정답·판정·시간·점수를 처리하고, 경기 중에는 브라우저에 정답을 보내지 않습니다.</p>
+          <div class="skills-tags">
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">TypeScript</span>
+            <span class="skill-tag">Vite</span>
+            <span class="skill-tag">Supabase</span>
+            <span class="skill-tag">Web Audio API</span>
+            <span class="skill-tag">localStorage</span>
+          </div>
+          <div class="project-actions">
+            <a href="project-number-baseball.html" class="btn">자세히 보기 &rarr;</a>
+            <a href="https://saya-club-kor.vercel.app/game" class="btn" target="_blank" rel="noopener noreferrer">게임 바로가기</a>
+          </div>
+          <p>로그인 없이 바로 할 수 있습니다.</p>
+        </article>
+      </li>
+
       <!-- 프로젝트: 지켜요 (AI 스마트 복약관리 시스템, 4인 팀) -->
       <li class="project-card">
         <article class="project-body">
@@ -75,13 +118,18 @@
       <li class="project-card">
         <article class="project-body">
           <h3>Personal Portfolio Website</h3>
-          <p>HTML, CSS, JavaScript만을 사용하여 제작한 미니멀하고 반응형인 개인 포트폴리오 웹사이트입니다.</p>
+          <p>지금 보고 있는 이 사이트입니다(2026.09.08~, 계속 운영 중). 책상 위 모니터를 켜고 들어가는 홈 화면을 만들고, 시안 네 개를 비교해 지금의 디자인을 골랐습니다. 프레임워크 없이 HTML·CSS·JavaScript로 만들었으며, 방명록과 게임 랭킹은 Supabase에 저장합니다.</p>
           <div class="skills-tags">
             <span class="skill-tag">HTML5</span>
             <span class="skill-tag">CSS3</span>
             <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">Supabase</span>
+            <span class="skill-tag">GitHub Pages</span>
           </div>
-          <a href="https://github.com/algethi97/algethi97.github.io" target="_blank" rel="noopener noreferrer" class="btn">저장소로 이동</a>
+          <div class="project-actions">
+            <a href="project-portfolio-site.html" class="btn">자세히 보기 &rarr;</a>
+            <a href="https://github.com/algethi97/algethi97.github.io" class="btn" target="_blank" rel="noopener noreferrer">저장소로 이동</a>
+          </div>
         </article>
       </li>
 
@@ -116,55 +164,6 @@
             <span class="skill-tag">Supabase</span>
           </div>
           <a href="game.html" class="btn">게임 플레이하기 &rarr;</a>
-        </article>
-      </li>
-
-      <!-- 프로젝트: KBO 야구 AI 브리핑 & 구장 기상 분석 시스템 -->
-      <li class="project-card">
-        <article class="project-body">
-          <h3>KBO 야구 AI 브리핑 &amp; 구장 기상 분석</h3>
-          <p>네이버 스포츠 뉴스 실시간 수집 및 OpenAI LLM 기반 심층 브리핑 보고서 자동 생성, 기상청 API 연동 전국 11개 구장 기상 관측 및 우천 취소 지수 분석 데스크톱 플랫폼입니다.</p>
-          <div class="skills-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">pywebview</span>
-            <span class="skill-tag">OpenAI API</span>
-            <span class="skill-tag">Web Scraping</span>
-            <span class="skill-tag">Pandas</span>
-          </div>
-          <a href="https://github.com/algethi97/baseball_AI-breifing_project" target="_blank" rel="noopener noreferrer" class="btn">저장소로 이동</a>
-        </article>
-      </li>
-
-      <!-- 프로젝트: NaJakHome (FastAPI & ngrok 웹 서비스) -->
-      <li class="project-card">
-        <article class="project-body">
-          <h3>NaJakHome - 풀스택 반응형 웹 서비스</h3>
-          <p>FastAPI와 ngrok 기반의 풀스택 웹 플랫폼입니다. 비동기 실시간 방명록(SQLite &amp; 허니팟 스팸 차단), 개인정보 보호 사진 갤러리(EXIF GPS 위치 영구 삭제 &amp; 2048px 고품질 리사이징), Supabase 연동 만다린 퍼즐 게임(Web Audio Pop 사운드 &amp; 실시간 Top 5) 및 원클릭 런처 환경을 제공합니다.</p>
-          <div class="skills-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">FastAPI</span>
-            <span class="skill-tag">SQLite</span>
-            <span class="skill-tag">Pillow</span>
-            <span class="skill-tag">Supabase</span>
-            <span class="skill-tag">ngrok</span>
-          </div>
-          <a href="https://github.com/algethi97/localhost_webpage_1" target="_blank" rel="noopener noreferrer" class="btn">저장소로 이동</a>
-        </article>
-      </li>
-
-      <!-- 프로젝트: Streamlit 기반 오션 테마 OpenAI 챗봇 -->
-      <li class="project-card">
-        <article class="project-body">
-          <h3>Ocean AI Chat - 오션 테마 Streamlit 챗봇</h3>
-          <p>Streamlit과 OpenAI 최신 모델(GPT-5.6)을 연동한 감성 오션 테마 챗봇 플랫폼입니다. 해수면↔심해 어비스 원클릭 테마 전환, 20개 S자 곡선 상승 기포(Bubbles) 파티클 및 글래스모피즘 연출, API 키 세션 메모리 전용 격리 보안, SQLite 기반 멀티세션 FIFO 큐 관리를 지원합니다.</p>
-          <div class="skills-tags">
-            <span class="skill-tag">Python</span>
-            <span class="skill-tag">Streamlit</span>
-            <span class="skill-tag">OpenAI API</span>
-            <span class="skill-tag">SQLite</span>
-            <span class="skill-tag">Glassmorphism</span>
-          </div>
-          <a href="https://github.com/algethi97/streamlit-basic" target="_blank" rel="noopener noreferrer" class="btn">저장소로 이동</a>
         </article>
       </li>
     </ol>

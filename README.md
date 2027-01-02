@@ -4,7 +4,7 @@
 > 16:9 데스크테리어 캔버스와 종이색·검정·빨강의 에디토리얼 블랙·레드(Editorial Noir) 디자인, 시네마틱 줌인 인터랙션, 실시간 방명록 및 Supabase 연동 웹 퍼즐 게임을 제공합니다.
 
 - **라이브 사이트**: [https://algethi97.github.io](https://algethi97.github.io)
-- **최신 버전**: `v1.6.1`
+- **최신 버전**: `v1.9.0`
 
 ---
 
@@ -21,14 +21,13 @@
 - 보유 기술 스택(Core Stack) 및 협업 철학 소개
 
 ### 3. 💼 프로젝트 포트폴리오 (`portfolio.html`)
-엄선된 7개의 주요 프로젝트를 01~07 번호 목록으로 소개하며, 각 저장소·상세 페이지·게임 플레이 링크를 제공합니다:
-1. **💊 지켜요 - AI 스마트 복약관리 시스템 (4인 팀)**: 주간보호센터 어르신의 복약을 얼굴·음성·복용 동작 인식으로 확인하는 관리자 대시보드·키오스크 시스템. 약봉투·건강기능식품 등록 AI 파이프라인, 복약 코디네이터 에이전트 담당. 팀 저장소가 비공개라 상세 페이지(`project-jikyeoyo.html`)로 연결 (`Python`, `FastAPI`, `CLOVA OCR`, `Ollama (Qwen3.5-4B)`, `공공데이터 API`, `SQLite`, `pytest`)
-2. **🌐 Personal Portfolio Website**: HTML5, CSS3, JavaScript만을 활용하여 구현한 데스크테리어 반응형 웹사이트
-3. **🛡️ SafeJeonse(세이프전세) - 임대차 전 과정 관리 서비스 (2인 팀)**: 매물 탐색부터 계약, 거주, 퇴거·정산까지 8단계 기록을 잇는 전월세 웹 서비스. 데이터 분석·UI/UX 담당. 팀 저장소가 비공개라 상세 페이지(`project-safejeonse.html`)로 연결 (`Python`, `Streamlit`, `SQLite`, `Pandas`, `Folium`, `Plotly`, `OpenAI API`)
-4. **🍊 만다린 게임 (Mandarin Puzzle)**: 사과게임(Fruit Box)을 모티브로 제작한 17×10 드래그 웹 퍼즐 게임. Web Audio API 기반 Pop 사운드 신디사이저, 120초 타이머, Supabase Cloud DB 연동 실시간 Top 5 명예의 전당 (`HTML5`, `CSS3`, `JavaScript`, `Web Audio API`, `Supabase`)
-5. **⚾ KBO 야구 AI 브리핑 & 구장 기상 분석**: 네이버 스포츠 뉴스 크롤링, OpenAI LLM 심층 보고서 자동 생성, 기상청 API 연동 11개 구장 실시간 기상 및 우천 취소 지수 분석 데스크톱 플랫폼 (`Python`, `pywebview`, `OpenAI API`, `Pandas`)
-6. **🏠 NaJakHome - 풀스택 반응형 웹 서비스**: FastAPI & ngrok 기반 풀스택 웹 플랫폼. 비동기 실시간 방명록(SQLite/허니팟), 개인정보 보호 사진 갤러리(EXIF GPS 위치 영구 삭제 & 2048px 리사이징), 원클릭 런처 (`Python`, `FastAPI`, `SQLite`, `Pillow`, `ngrok`)
-7. **🌊 Ocean AI Chat - 오션 테마 Streamlit 챗봇**: Streamlit과 OpenAI 최신 모델(GPT-5.6)을 연동한 감성 오션 테마 챗봇. 해수면↔심해 어비스 원클릭 테마 전환, 20개 S자 곡선 상승 기포 파티클, API 키 세션 메모리 전용 격리 보안, SQLite 멀티세션 FIFO 관리 (`Python`, `Streamlit`, `OpenAI API`, `SQLite`, `Glassmorphism`)
+6개의 주요 프로젝트를 01~06 번호 목록으로 소개하며, 각 저장소·상세 페이지·서비스·게임 플레이 링크를 제공합니다:
+1. **⚾ 사야 클럽 - 사회인 야구팀 대시보드 (1인 개발)**: 사회인 야구팀이 날씨, 일정, 포지션, 영상, 장비, 공지를 한곳에서 보는 팀 대시보드. 저장소가 비공개라 상세 페이지(`project-saya-club.html`)와 서비스 링크로 연결 (`React 19`, `TypeScript`, `Vite`, `Supabase`, `카카오 로그인`, `기상청 API`, `Vercel`)
+2. **🎯 숫자야구 (GRAND HITTER) - 야구 추리 웹게임 (1인 개발)**: 4자리 숫자야구를 투수와 타자의 대결로 바꾼 추리 게임. 저장소가 비공개라 상세 페이지(`project-number-baseball.html`)와 게임 링크로 연결 (`React`, `TypeScript`, `Vite`, `Supabase`, `Web Audio API`, `localStorage`)
+3. **💊 지켜요 - AI 스마트 복약관리 시스템 (4인 팀)**: 주간보호센터 어르신의 복약을 얼굴·음성·복용 동작 인식으로 확인하는 관리자 대시보드·키오스크 시스템. 약봉투·건강기능식품 등록 AI 파이프라인, 복약 코디네이터 에이전트 담당. 팀 저장소가 비공개라 상세 페이지(`project-jikyeoyo.html`)로 연결 (`Python`, `FastAPI`, `CLOVA OCR`, `Ollama (Qwen3.5-4B)`, `공공데이터 API`, `SQLite`, `pytest`)
+4. **🌐 Personal Portfolio Website**: 책상 위 모니터를 켜고 들어가는 이 사이트. 디자인 시안 비교와 문제 해결 과정을 상세 페이지(`project-portfolio-site.html`)로 정리 (`HTML5`, `CSS3`, `JavaScript`, `Supabase`, `GitHub Pages`)
+5. **🛡️ SafeJeonse(세이프전세) - 임대차 전 과정 관리 서비스 (2인 팀)**: 매물 탐색부터 계약, 거주, 퇴거·정산까지 8단계 기록을 잇는 전월세 웹 서비스. 데이터 분석·UI/UX 담당. 팀 저장소가 비공개라 상세 페이지(`project-safejeonse.html`)로 연결 (`Python`, `Streamlit`, `SQLite`, `Pandas`, `Folium`, `Plotly`, `OpenAI API`)
+6. **🍊 만다린 게임 (Mandarin Puzzle)**: 사과게임(Fruit Box)을 모티브로 제작한 17×10 드래그 웹 퍼즐 게임. Web Audio API 기반 Pop 사운드 신디사이저, 120초 타이머, Supabase Cloud DB 연동 실시간 Top 5 명예의 전당 (`HTML5`, `CSS3`, `JavaScript`, `Web Audio API`, `Supabase`)
 
 ### 4. 🍊 만다린 게임 (`game.html`, `game.js`)
 - **과일 상자(Fruit Box) 모티브**: 17열 × 10행(총 170개) 감귤 타일에서 드래그한 영역 내 숫자의 합이 **10**이 되면 귤이 터지는 중독성 퍼즐
@@ -57,7 +56,10 @@
 algethi97.github.io/
 ├── index.html                 # 메인 홈 (16:9 데스크테리어 캔버스 & 모니터 뷰)
 ├── about.html                 # 자기소개 페이지
-├── portfolio.html             # 프로젝트 포트폴리오 (01~07 번호 목록)
+├── portfolio.html             # 프로젝트 포트폴리오 (01~06 번호 목록)
+├── project-saya-club.html     # 「사야 클럽」 프로젝트 상세 페이지 (화면 4장 포함)
+├── project-number-baseball.html # 「숫자야구 (GRAND HITTER)」 프로젝트 상세 페이지 (화면 4장 포함)
+├── project-portfolio-site.html # 「Personal Portfolio Website」 상세 페이지 (시안 캡처 재사용)
 ├── project-jikyeoyo.html      # 「지켜요」 프로젝트 상세 페이지 (시연 화면 4장 포함)
 ├── project-safejeonse.html    # 「SafeJeonse」 프로젝트 상세 페이지 (화면 4장 포함)
 ├── guestbook.html             # 실시간 방명록 페이지
@@ -79,6 +81,8 @@ algethi97.github.io/
 │   ├── desk-bg-noir-source.png # 이미지 생성 AI로 만든 배경 생성 원본
 │   ├── desk-bg-noir.svg       # 사용하지 않는 벡터 시안
 │   ├── GPT_Gen.png            # 보존 중인 이전 데스크테리어 배경
+│   ├── saya-club/             # 「사야 클럽」 상세 페이지 화면 4장
+│   ├── number-baseball/       # 「숫자야구」 상세 페이지 화면 4장
 │   ├── jikyeoyo/              # 「지켜요」 상세 페이지 시연 화면 4장
 │   ├── safejeonse/            # 「SafeJeonse」 상세 페이지 화면 4장
 │   ├── mandarin.png           # 만다린 퍼즐 귤 일러스트
@@ -97,6 +101,16 @@ algethi97.github.io/
 ---
 
 ## 📜 버전 이력 (Changelog)
+
+### `v1.9.0` (2027-01-02)
+- **Feature**: 포트폴리오 신규 프로젝트 `사야 클럽`·`숫자야구 (GRAND HITTER)` 추가
+  - 목록 맨 앞에 사야 클럽(01), 숫자야구(02) 카드를 배치
+  - 상세 페이지 `project-saya-club.html`, `project-number-baseball.html`과 서비스·게임 바로가기 버튼 추가
+  - 화면 캡처 각 4장 추가 (`images/saya-club/`, `images/number-baseball/`)
+- **Feature**: `Personal Portfolio Website` 상세 페이지 `project-portfolio-site.html` 추가
+- **Remove**: `KBO 야구 AI 브리핑`, `NaJakHome`, `Ocean AI Chat` 카드 삭제
+- **Style**: `css/pages.css`에 나란한 버튼 묶음 클래스 `.project-actions` 추가
+- **Docs**: `README.md` 프로젝트 목록(01~06)·구조·버전 이력 갱신
 
 ### `v1.8.0` (2026-12-30)
 - **Feature**: `SafeJeonse(세이프전세)` 상세 페이지 `project-safejeonse.html` 추가

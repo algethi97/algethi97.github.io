@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>숫자야구 (GRAND HITTER) - 야구 추리 웹게임 | algethi97</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    /* 상세페이지 전용 보조 스타일: project-safejeonse.html과 같은 규칙, 기존 색 변수만 사용 */
+    .detail-meta { width: 100%; border-collapse: collapse; margin: 0.5rem 0 0; font-size: 15px; }
+    .detail-meta th, .detail-meta td,
+    .detail-table th, .detail-table td { border-bottom: 1px solid var(--line); padding: 0.6rem 0.5rem; text-align: left; vertical-align: top; }
+    .detail-meta th { width: 7.5rem; color: var(--muted); font-weight: 500; white-space: nowrap; }
+    .detail-table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1rem; font-size: 14px; }
+    .detail-table thead th { border-bottom: 2px solid var(--black); font-weight: 600; }
+    .detail-table .num { text-align: right; white-space: nowrap; }
+    .flow-steps { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.75rem 0 1rem; font-size: 14px; }
+    .flow-steps span { border: 1px solid var(--black); padding: 0.3rem 0.6rem; background: var(--paper); }
+    .flow-steps i { font-style: normal; color: var(--muted); }
+    .story { border-left: 3px solid var(--black); padding: 0.25rem 0 0.25rem 1rem; margin: 1rem 0; }
+    .story dt { font-weight: 600; margin-top: 0.5rem; }
+    .story dd { margin: 0.15rem 0 0; color: var(--ink); }
+    .detail-note { font-size: 13px; color: var(--muted); margin-top: 0.5rem; }
+    .card h3 { margin: 1.5rem 0 0.5rem; }
+    .card ul { padding-left: 1.2rem; }
+    .card li { margin: 0.25rem 0; }
+    .detail-figure { margin: 1rem 0; }
+    .detail-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .detail-figure a { display: block; }
+    .detail-figure a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .detail-figure figcaption { font-size: 13px; color: var(--muted); margin-top: 0.3rem; }
+    .detail-figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .detail-figure-pair .detail-figure { margin: 0; }
+    @media (max-width: 640px) { .detail-table { font-size: 13px; } .detail-meta th { width: 5.5rem; } .detail-figure-pair { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body class="standalone-page">
+
+  <!-- 상단 네비게이션 헤더 (portfolio.html과 같은 구조, 포트폴리오 탭 활성) -->
+  <header class="nav-header">
+    <div class="nav-inner">
+      <a href="index.html" class="home-button" aria-label="홈페이지로 돌아가기" title="홈페이지로 돌아가기">
+        <svg class="home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+      </a>
+      <div class="tabs-container">
+        <nav class="tabs-grid four-tabs">
+          <a href="about.html" class="tab-item" id="tab-about"><span class="tab-emoji">👤</span> 자기소개</a>
+          <a href="portfolio.html" class="tab-item active" id="tab-portfolio"><span class="tab-emoji">💼</span> 포트폴리오</a>
+          <a href="guestbook.html" class="tab-item" id="tab-guestbook"><span class="tab-emoji">📝</span> 방명록</a>
+          <a href="game.html" class="tab-item" id="tab-game"><span class="tab-emoji">🍊</span> 만다린 게임</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1 class="page-title">숫자야구 (GRAND HITTER)</h1>
+      <p class="page-subtitle">4자리 숫자야구를 투수와 타자의 대결로 바꾼 추리 게임입니다. 9이닝 안에 네 숫자와 자리를 모두 맞히면 그랜드슬램입니다.</p>
+    </div>
+
+    <!-- 1. 프로젝트 요약 -->
+    <section class="card">
+      <h2>프로젝트 요약</h2>
+      <figure class="detail-figure">
+        <a href="images/number-baseball/lobby.png" target="_blank" rel="noopener" aria-label="숫자야구 로비 화면 원본 크기로 보기">
+          <img src="images/number-baseball/lobby.png" width="1440" height="900" alt="GRAND HITTER 로비 화면. 현재 스테이지, 누적 점수, 커리어 이어하기 버튼이 보인다.">
+        </a>
+        <figcaption>로비 화면. GRAND HITTER 제목 아래에 현재 스테이지, 누적 점수, 커리어 이어하기 버튼이 있습니다. 화면 속 기록은 예시 데이터입니다.</figcaption>
+      </figure>
+      <table class="detail-meta">
+        <tr><th>기간</th><td>2026.12.28 ~ 12.31 (별도 저장소 커밋 28건 개발 후 사야 클럽 <code>/game</code> 화면으로 이전)</td></tr>
+        <tr><th>인원 · 담당</th><td>1인 (기획 · 디자인 · 프론트엔드 · DB 함수 · 사운드)</td></tr>
+        <tr><th>모드</th><td>커리어(루키부터 이어 가며 점수 누적) · 스테이지 선택(해금한 스테이지 한 판씩)</td></tr>
+        <tr><th>링크</th><td><a href="https://saya-club-kor.vercel.app/game" target="_blank" rel="noopener noreferrer">saya-club-kor.vercel.app/game</a> (저장소가 비공개라 이 페이지에 화면과 과정을 정리했습니다.)</td></tr>
+      </table>
+      <div class="skills-tags" style="margin-top:1rem">
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Vite</span>
+        <span class="skill-tag">Supabase (PostgreSQL 함수)</span>
+        <span class="skill-tag">Web Audio API</span>
+        <span class="skill-tag">localStorage</span>
+      </div>
+      <div class="project-actions">
+        <a href="https://saya-club-kor.vercel.app/game" class="btn" target="_blank" rel="noopener noreferrer">게임 바로가기</a>
+      </div>
+      <p class="detail-note">로그인 없이 할 수 있습니다.</p>
+    </section>
+
+    <!-- 2. 하는 법과 판정 -->
+    <section class="card">
+      <h2>하는 법</h2>
+      <ul>
+        <li>네 칸에 숫자를 채워 타격하면, 판정 결과를 보고 다음 이닝에 숫자와 자리를 좁혀 갑니다.</li>
+        <li>숫자 키로 입력하고 <code>Q · W · E · R</code>로 자리를 고릅니다. <code>Enter</code>로 타격하고, <code>Space</code>로 타자 타임(경기당 2회, 마감 30초 연장)을 씁니다.</li>
+        <li>숫자마다 <code>O · X · ?</code> 메모를 남길 수 있으며, 9이닝 안에 네 숫자와 자리를 모두 맞히면 그랜드슬램으로 승리합니다.</li>
+      </ul>
+      <h3>야구 용어로 바꾼 판정</h3>
+      <table class="detail-table">
+        <thead><tr><th>기존 의미</th><th>게임 판정</th></tr></thead>
+        <tbody>
+          <tr><td>숫자와 자리가 맞음</td><td>홈런 (1개 솔로, 2개 투런, 3개 쓰리런)</td></tr>
+          <tr><td>숫자만 맞음</td><td>루타 (1~3루타)</td></tr>
+          <tr><td>숫자 4개가 맞고 자리가 모두 다름</td><td>인사이드 더 파크 홈런</td></tr>
+          <tr><td>맞는 숫자 없음</td><td>범타</td></tr>
+        </tbody>
+      </table>
+      <figure class="detail-figure">
+        <a href="images/number-baseball/play.png" target="_blank" rel="noopener" aria-label="1군 정규시즌 경기 화면 원본 크기로 보기">
+          <img src="images/number-baseball/play.png" width="1440" height="900" loading="lazy" alt="1군 정규시즌 4회 화면. 전광판, 피치클락 43초, 이닝 기록 3줄, 숫자 공과 메모 칸이 보인다.">
+        </a>
+        <figcaption>1군 정규시즌 4회. 전광판, 피치클락 43초, 이닝 기록 3줄, 숫자 공과 메모 칸이 한 화면에 있습니다. 화면 속 기록은 예시 데이터입니다.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 3. 스테이지 구성 -->
+    <section class="card">
+      <h2>스테이지 10개</h2>
+      <p>5개 리그마다 일반전과 보스전이 하나씩 있습니다.</p>
+      <table class="detail-table">
+        <thead><tr><th>번호</th><th>이름</th><th>숫자</th><th>중복</th><th>피치클락</th><th>특수 규칙</th><th class="num">배율</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>루키</td><td>1~6</td><td>없음</td><td>없음</td><td>-</td><td class="num">1.0</td></tr>
+          <tr><td>1-B</td><td>루키 매치</td><td>1~7</td><td>없음</td><td>없음</td><td>-</td><td class="num">1.5</td></tr>
+          <tr><td>2</td><td>퓨처스리그</td><td>1~8</td><td>없음</td><td>없음</td><td>-</td><td class="num">1.2</td></tr>
+          <tr><td>2-B</td><td>1군 콜업전</td><td>1~8</td><td>없음</td><td>45초</td><td>-</td><td class="num">1.7</td></tr>
+          <tr><td>3</td><td>1군 정규시즌</td><td>0~9</td><td>없음</td><td>45초</td><td>-</td><td class="num">1.5</td></tr>
+          <tr><td>3-B</td><td>올스타전</td><td>1~7</td><td>정확히 1쌍</td><td>없음</td><td>-</td><td class="num">2.0</td></tr>
+          <tr><td>4</td><td>포스트시즌</td><td>1~8</td><td>허용</td><td>60초</td><td>-</td><td class="num">2.0</td></tr>
+          <tr><td>4-B</td><td>최종 7차전</td><td>1~8</td><td>허용</td><td>60초</td><td>블라인드: 3·6회는 맞힌 개수만 공개</td><td class="num">2.5</td></tr>
+          <tr><td>5</td><td>국제대회</td><td>0~9</td><td>허용</td><td>45초</td><td>-</td><td class="num">2.5</td></tr>
+          <tr><td>5-B</td><td>국제대회 결승전</td><td>0~9</td><td>허용</td><td>30초</td><td>시프트: 3·6회 뒤 예고한 두 자리를 맞바꿈</td><td class="num">3.0</td></tr>
+        </tbody>
+      </table>
+      <div class="detail-figure-pair">
+        <figure class="detail-figure">
+          <a href="images/number-baseball/stages.png" target="_blank" rel="noopener" aria-label="스테이지 선택 화면 원본 크기로 보기">
+            <img src="images/number-baseball/stages.png" width="1440" height="900" loading="lazy" alt="스테이지 선택 화면. 해금된 스테이지 4개와 잠긴 스테이지 6개가 표시되어 있다.">
+          </a>
+          <figcaption>스테이지 선택. 해금 4개, 잠김 6개 상태입니다. 화면 속 기록은 예시 데이터입니다.</figcaption>
+        </figure>
+        <figure class="detail-figure">
+          <a href="images/number-baseball/boss.png" target="_blank" rel="noopener" aria-label="국제대회 결승전 시프트 화면 원본 크기로 보기">
+            <img src="images/number-baseball/boss.png" width="1440" height="900" loading="lazy" alt="국제대회 결승전 5회 화면. 3회 뒤 2·3번째 자리를 맞바꿨다는 안내가 표시되어 있다.">
+          </a>
+          <figcaption>국제대회 결승전 5회. 3회 뒤 2·3번째 자리를 맞바꿨다는 안내가 나옵니다. 화면 속 기록은 예시 데이터입니다.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 4. 핵심 작업 ① 점수 설계 -->
+    <section class="card">
+      <h2>핵심 작업 ① 점수를 정보량에 맞추기</h2>
+      <dl class="story">
+        <dt>문제</dt>
+        <dd>0~9 중복 없는 4자리는 5,040가지입니다. 단순한 배점으로는 이닝을 일부러 끌어 점수를 부풀릴 수 있습니다.</dd>
+        <dt>판단</dt>
+        <dd>첫 입력에서 각 판정이 나왔을 때 남는 후보 수를 세어 배점의 근거로 삼았습니다. 이닝 점수는 홈런 35점, 루타 15점이고 숫자 4개를 모두 찾으면 50점을 더합니다.</dd>
+        <dt>결과</dt>
+        <dd>투런+2루타는 후보 6개가 남아 150점, 쓰리런은 24개가 남아 105점, 솔로 홈런은 480개가 남아 35점입니다. 승리 점수는 <code>2,000점 + 누적 타격 점수 + 남은 이닝 × 250점</code>이고 최고 4,000점입니다. 한 이닝을 일부러 끌어도 최대 150점을 얻고 250점을 잃으므로 손해이며, 9이닝을 모두 최고 타격으로 쳐도 실패하면 1,350점이라 승리 최저점 2,000점을 넘지 못합니다. 예외는 두 가지입니다. 범타는 정보량이 커도 0점이고, 솔로+1루타는 더하기 규칙을 지켜 50점입니다.</dd>
+      </dl>
+    </section>
+
+    <!-- 5. 핵심 작업 ② 서버 판정 -->
+    <section class="card">
+      <h2>핵심 작업 ② 정답을 브라우저에 보내지 않기</h2>
+      <dl class="story">
+        <dt>문제</dt>
+        <dd>브라우저에서 정답을 갖고 판정하면 개발자 도구로 정답이나 기록을 조작할 수 있습니다.</dd>
+        <dt>판단</dt>
+        <dd>회원 경기는 DB 함수가 정답 생성, 판정, 시간, 점수를 맡고, 게임 표는 직접 읽거나 쓸 수 없게 막았습니다.</dd>
+        <dt>결과</dt>
+        <dd>진행 중 응답에서 정답과 블라인드 이닝의 상세 판정을 뺐습니다. 같은 사용자의 요청은 잠금으로 한 줄로 처리해 중복 입력을 막습니다.</dd>
+      </dl>
+    </section>
+
+    <!-- 6. 핵심 작업 ③ 피치클락 -->
+    <section class="card">
+      <h2>핵심 작업 ③ 나갔다 와도 흐르는 피치클락</h2>
+      <dl class="story">
+        <dt>문제</dt>
+        <dd>타이머를 브라우저에서만 돌리면 탭을 닫거나 새로고침해 시간을 멈출 수 있습니다.</dd>
+        <dt>판단</dt>
+        <dd>시간을 서버의 마감 시각으로 판정했습니다. 타자 타임은 경기당 2회이며 마감을 30초 늦춥니다.</dd>
+        <dt>결과</dt>
+        <dd>마감(1초 여유)을 넘기면 나가 있던 이닝 하나만 범타로 처리됩니다.</dd>
+      </dl>
+    </section>
+
+    <!-- 7. 핵심 작업 ④ 게스트와 소리 -->
+    <section class="card">
+      <h2>핵심 작업 ④ 로그인 없는 게스트와 소리</h2>
+      <dl class="story">
+        <dt>문제</dt>
+        <dd>회원가입 없이도 바로 해 볼 수 있어야 하지만, 브라우저 기록을 공식 랭킹과 섞으면 신뢰가 깨집니다.</dd>
+        <dt>판단</dt>
+        <dd>게스트 경기는 브라우저에서 판정하고 <code>localStorage</code>에 저장하되, 회원 기록·팀 랭킹과 분리했습니다. 저장 자료가 손상되면 덮어쓰지 않고 메모리로 이어 갑니다.</dd>
+        <dt>결과</dt>
+        <dd>커리어가 끝난 뒤 닉네임을 넣고 저장을 눌렀을 때만 점수를 서버에 보냅니다. 소리는 녹음 음원 11개(CC0)와 Web Audio 합성음을 함께 씁니다.</dd>
+      </dl>
+    </section>
+
+    <!-- 8. 사야 클럽 연계 -->
+    <section class="card">
+      <h2>사야 클럽과의 연결</h2>
+      <p>별도 저장소에서 개발한 뒤 사야 클럽의 <code>/game</code> 화면으로 옮겨, 로그인한 팀원은 서버 판정 기록과 팀 랭킹을 이용할 수 있습니다.</p>
+      <div class="project-actions">
+        <a href="project-saya-club.html" class="btn">사야 클럽 상세 보기 &rarr;</a>
+        <a href="https://saya-club-kor.vercel.app/" class="btn" target="_blank" rel="noopener noreferrer">서비스 바로가기</a>
+      </div>
+      <p class="detail-note">사야 클럽 팀 화면은 카카오 로그인이 필요합니다.</p>
+    </section>
+
+    <!-- 9. 한계와 다음 단계 -->
+    <section class="card">
+      <h2>한계와 다음 단계</h2>
+      <ul>
+        <li>판정 규칙이 DB 함수(회원)와 TypeScript(게스트) 두 곳에 있어, 규칙을 바꾸면 함께 고쳐야 합니다.</li>
+        <li>게스트 점수는 브라우저에서 정하므로 비공식 기록이며 순위를 공개하지 않습니다.</li>
+        <li>팀 랭킹은 로그인하고 팀에 속한 회원만 볼 수 있습니다.</li>
+      </ul>
+    </section>
+
+    <div class="project-actions" style="margin-top:2rem">
+      <a href="https://saya-club-kor.vercel.app/game" class="btn" target="_blank" rel="noopener noreferrer">게임 바로가기</a>
+    </div>
+    <p class="detail-note">로그인 없이 할 수 있습니다.</p>
+
+    <div class="page-return">
+      <a href="portfolio.html" class="back-link">&larr; 포트폴리오로 돌아가기</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 algethi97. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

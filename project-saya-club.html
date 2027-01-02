@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>사야 클럽 - 사회인 야구팀 대시보드 | algethi97</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    /* 상세페이지 전용 보조 스타일: project-safejeonse.html과 같은 규칙, 기존 색 변수만 사용 */
+    .detail-meta { width: 100%; border-collapse: collapse; margin: 0.5rem 0 0; font-size: 15px; }
+    .detail-meta th, .detail-meta td,
+    .detail-table th, .detail-table td { border-bottom: 1px solid var(--line); padding: 0.6rem 0.5rem; text-align: left; vertical-align: top; }
+    .detail-meta th { width: 7.5rem; color: var(--muted); font-weight: 500; white-space: nowrap; }
+    .detail-table { width: 100%; border-collapse: collapse; margin: 0.75rem 0 1rem; font-size: 14px; }
+    .detail-table thead th { border-bottom: 2px solid var(--black); font-weight: 600; }
+    .detail-table .num { text-align: right; white-space: nowrap; }
+    .flow-steps { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin: 0.75rem 0 1rem; font-size: 14px; }
+    .flow-steps span { border: 1px solid var(--black); padding: 0.3rem 0.6rem; background: var(--paper); }
+    .flow-steps i { font-style: normal; color: var(--muted); }
+    .story { border-left: 3px solid var(--black); padding: 0.25rem 0 0.25rem 1rem; margin: 1rem 0; }
+    .story dt { font-weight: 600; margin-top: 0.5rem; }
+    .story dd { margin: 0.15rem 0 0; color: var(--ink); }
+    .detail-note { font-size: 13px; color: var(--muted); margin-top: 0.5rem; }
+    .card h3 { margin: 1.5rem 0 0.5rem; }
+    .card ul { padding-left: 1.2rem; }
+    .card li { margin: 0.25rem 0; }
+    .detail-figure { margin: 1rem 0; }
+    .detail-figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+    .detail-figure a { display: block; }
+    .detail-figure a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .detail-figure figcaption { font-size: 13px; color: var(--muted); margin-top: 0.3rem; }
+    .detail-figure-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 1rem 0; }
+    .detail-figure-pair .detail-figure { margin: 0; }
+    @media (max-width: 640px) { .detail-table { font-size: 13px; } .detail-meta th { width: 5.5rem; } .detail-figure-pair { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body class="standalone-page">
+
+  <!-- 상단 네비게이션 헤더 (portfolio.html과 같은 구조, 포트폴리오 탭 활성) -->
+  <header class="nav-header">
+    <div class="nav-inner">
+      <a href="index.html" class="home-button" aria-label="홈페이지로 돌아가기" title="홈페이지로 돌아가기">
+        <svg class="home-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+      </a>
+      <div class="tabs-container">
+        <nav class="tabs-grid four-tabs">
+          <a href="about.html" class="tab-item" id="tab-about"><span class="tab-emoji">👤</span> 자기소개</a>
+          <a href="portfolio.html" class="tab-item active" id="tab-portfolio"><span class="tab-emoji">💼</span> 포트폴리오</a>
+          <a href="guestbook.html" class="tab-item" id="tab-guestbook"><span class="tab-emoji">📝</span> 방명록</a>
+          <a href="game.html" class="tab-item" id="tab-game"><span class="tab-emoji">🍊</span> 만다린 게임</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-header">
+      <h1 class="page-title">사야 클럽 - 사회인 야구팀 대시보드</h1>
+      <p class="page-subtitle">사회인 야구팀이 날씨, 일정, 포지션, 영상, 장비, 공지를 한곳에서 보는 팀 대시보드입니다.</p>
+    </div>
+
+    <!-- 1. 프로젝트 요약 -->
+    <section class="card">
+      <h2>프로젝트 요약</h2>
+      <figure class="detail-figure">
+        <a href="images/saya-club/home.png" target="_blank" rel="noopener" aria-label="야간 모드 팀 홈 화면 원본 크기로 보기">
+          <img src="images/saya-club/home.png" width="1440" height="1658" alt="야간 모드 팀 홈 화면. 파랑·노랑 팀 색 경기장과 전광판, 구장 날씨, 뎁스 차트, 팀 일정 달력, 영상 자료, 덕아웃 카드가 배치되어 있다.">
+        </a>
+        <figcaption>야간 모드 팀 홈. 경기장과 전광판 아래에 구장 날씨, 뎁스 차트, 팀 일정 달력, 영상 자료, 덕아웃 카드를 모았습니다. 화면 속 팀과 기록은 예시 데이터입니다.</figcaption>
+      </figure>
+      <table class="detail-meta">
+        <tr><th>기간</th><td>2026.12.14 ~ 2027.01.01 기준 커밋 118건, 계속 개발 중</td></tr>
+        <tr><th>인원 · 담당</th><td>1인 (기획 · 디자인 · 프론트엔드 · DB · 배포)</td></tr>
+        <tr><th>규모</th><td>DB 표 24개(모두 RLS 적용), DB 함수 67개, Edge Function 5개, 마이그레이션 18개 (숫자야구 포함)</td></tr>
+        <tr><th>Edge Function</th><td>카카오 토큰 교환, 카카오 동의항목, 팀 날씨, 팀 영상, 링크 미리보기</td></tr>
+        <tr><th>링크</th><td><a href="https://saya-club-kor.vercel.app/" target="_blank" rel="noopener noreferrer">saya-club-kor.vercel.app</a> (저장소가 비공개라 이 페이지에 화면과 과정을 정리했습니다.)</td></tr>
+      </table>
+      <div class="skills-tags" style="margin-top:1rem">
+        <span class="skill-tag">React 19</span>
+        <span class="skill-tag">TypeScript</span>
+        <span class="skill-tag">Vite</span>
+        <span class="skill-tag">Supabase (PostgreSQL · Auth · Edge Functions · Realtime)</span>
+        <span class="skill-tag">카카오 로그인</span>
+        <span class="skill-tag">기상청 API</span>
+        <span class="skill-tag">Vercel</span>
+      </div>
+      <div class="project-actions">
+        <a href="https://saya-club-kor.vercel.app/" class="btn" target="_blank" rel="noopener noreferrer">서비스 바로가기</a>
+      </div>
+      <p class="detail-note">팀 화면은 카카오 로그인이 필요합니다.</p>
+    </section>
+
+    <!-- 2. 주요 화면과 흐름 -->
+    <section class="card">
+      <h2>주요 화면과 흐름</h2>
+      <div class="flow-steps">
+        <span>카카오 로그인</span><i>→</i>
+        <span>팀 선택 · 생성 · 입장코드 가입</span><i>→</i>
+        <span>팀 홈</span>
+      </div>
+      <p>팀 홈에서는 <strong>팀 홈, 구장 날씨, 덕아웃(전체·공지·자유·영상·장비), 뎁스 차트, 팀 라커룸, 팀 관리(마스터·매니저), 숫자야구</strong> 탭으로 이동합니다.</p>
+      <div class="detail-figure-pair">
+        <figure class="detail-figure">
+          <a href="images/saya-club/depth.png" target="_blank" rel="noopener" aria-label="뎁스 차트 화면 원본 크기로 보기">
+            <img src="images/saya-club/depth.png" width="1440" height="900" loading="lazy" alt="뎁스 차트 화면. 야구장 그림 위에 포지션별 유니폼 번호와 선수 이름이 표시되어 있다.">
+          </a>
+          <figcaption>뎁스 차트. 야구장 그림 위에 포지션별 유니폼 번호와 이름을 배치했습니다. 화면 속 팀과 기록은 예시 데이터입니다.</figcaption>
+        </figure>
+        <figure class="detail-figure">
+          <a href="images/saya-club/dugout.png" target="_blank" rel="noopener" aria-label="덕아웃 화면 원본 크기로 보기">
+            <img src="images/saya-club/dugout.png" width="1440" height="900" loading="lazy" alt="덕아웃 화면. 공지, 자유 글, 장비 항목이 최신순으로 섞여 있는 목록이다.">
+          </a>
+          <figcaption>덕아웃. 공지·자유 글과 장비가 최신순으로 섞인 목록입니다. 화면 속 팀과 기록은 예시 데이터입니다.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 3. 핵심 작업 ① 경기장 테마 -->
+    <section class="card">
+      <h2>핵심 작업 ① 팀 색이 입혀지는 경기장</h2>
+      <dl class="story">
+        <dt>문제</dt>
+        <dd>팀마다 고유한 색이 있지만, 팀 수만큼 경기장 이미지를 따로 만들 수 없었습니다.</dd>
+        <dt>판단</dt>
+        <dd>주간·야간 배경 1장씩과 좌석 마스크(주·보조·강조 색 3장씩)를 미리 만들고, 브라우저 캔버스에서 마스크가 있는 픽셀만 팀 색으로 다시 칠했습니다.</dd>
+        <dt>결과</dt>
+        <dd>마스크에 투명도·명암·광택을 RGB 값으로 담아 좌석의 질감이 남습니다. 바뀐 색의 영역만 다시 계산하며, 엠블럼에서 대표색 3개를 뽑아 테마로 쓰는 도구도 모두 브라우저에서 계산합니다.</dd>
+      </dl>
+      <figure class="detail-figure">
+        <a href="images/saya-club/stadium-day.png" target="_blank" rel="noopener" aria-label="주간 모드 팀 홈 화면 원본 크기로 보기">
+          <img src="images/saya-club/stadium-day.png" width="1440" height="900" loading="lazy" alt="주간 모드 팀 홈 화면. 같은 경기장의 좌석과 펜스, 전광판이 빨강 팀 색으로 바뀌어 있다.">
+        </a>
+        <figcaption>주간 모드 팀 홈. 같은 경기장의 좌석·펜스·전광판이 빨강 팀 색으로 바뀐 모습입니다. 화면 속 팀과 기록은 예시 데이터입니다.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 4. 핵심 작업 ② DB 권한 -->
+    <section class="card">
+      <h2>핵심 작업 ② 권한을 화면이 아니라 DB에서 막기</h2>
+      <dl class="story">
+        <dt>문제</dt>
+        <dd>마스터·매니저·팀원 역할이 있습니다. 화면에서 버튼만 숨기면 직접 요청을 막을 수 없습니다.</dd>
+        <dt>판단</dt>
+        <dd>DB 표 24개 모두에 행 단위 보안(RLS)을 켜고, 데이터를 바꾸는 일은 역할을 검사하는 DB 함수로 처리했습니다. 입장코드에는 기한을 두었습니다.</dd>
+        <dt>결과</dt>
+        <dd>공유하는 가입 주소에서 입장코드를 빼 코드와 주소를 따로 복사하게 했습니다. 다만 입장코드 삭제와 개인 테마 저장은 RLS로 보호된 표를 직접 바꿉니다.</dd>
+      </dl>
+    </section>
+
+    <!-- 5. 핵심 작업 ③ 구장 날씨 & 범위 조정 -->
+    <section class="card">
+      <h2>핵심 작업 ③ 7일 구장 날씨와 범위 조정</h2>
+      <dl class="story">
+        <dt>문제</dt>
+        <dd>단기예보만으로는 일주일 치 일정을 보기 어렵고, API 인증키 노출과 하루 호출 한도(10,000회) 관리도 필요했습니다.</dd>
+        <dt>판단</dt>
+        <dd>장소를 카카오 지도 검색으로 등록하면 좌표를 기상청 5km 격자로 바꾸고, 단기예보 뒤를 중기예보(오전·오후)로 이어 7일을 만들었습니다. 인증키는 Edge Function에 숨기고 같은 격자·발표 회차는 함수 메모리에 캐시했습니다.</dd>
+        <dt>결과</dt>
+        <dd>중기예보를 못 받으면 단기예보만 보여 주고 화면에 알립니다. 처음에는 예보와 관측을 모아 오차를 보정하는 Python 날씨 엔진(수집·품질 검사·SQLite 저장)도 구현했으나, 격자 1곳을 매시간 모으면 30일에 약 19.45 MiB가 늘 것으로 추산되어 1차 범위에서 보류하고 기상청 예보를 그대로 보여 주는 방식으로 팀 기능을 먼저 완성했습니다.</dd>
+      </dl>
+    </section>
+
+    <!-- 6. 보안과 구조 -->
+    <section class="card">
+      <h2>보안과 배포 구조</h2>
+      <table class="detail-table">
+        <thead><tr><th>항목</th><th>적용 내용</th></tr></thead>
+        <tbody>
+          <tr><td>외부 링크 미리보기</td><td>장비 구매 후보 링크의 대표 이미지를 서버가 대신 읽습니다. <code>https</code>만 허용하고 내부망 주소를 막으며, 이동할 때마다 주소를 다시 검사합니다(최대 3회, 5초, 512KB). 팀원만 부를 수 있습니다.</td></tr>
+          <tr><td>옮기기 쉬운 구조</td><td>Vercel 전용 서버 함수를 쓰지 않고 서버 기능을 Supabase Edge Function에 모았습니다. 호스팅을 바꿀 때 정적 화면만 옮기면 됩니다.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7. 미니게임 연계 -->
+    <section class="card">
+      <h2>미니게임: 숫자야구 (GRAND HITTER)</h2>
+      <p>별도 저장소에서 먼저 만든 4자리 숫자야구 추리 게임을 사야 클럽의 <code>/game</code> 화면으로 옮겼습니다. 로그인 없이 게스트로 즐길 수 있으며, 로그인한 회원은 서버에서 판정하는 경기 기록을 남길 수 있습니다.</p>
+      <div class="project-actions">
+        <a href="project-number-baseball.html" class="btn">숫자야구 상세 보기 &rarr;</a>
+        <a href="https://saya-club-kor.vercel.app/game" class="btn" target="_blank" rel="noopener noreferrer">게임 바로가기</a>
+      </div>
+    </section>
+
+    <!-- 8. 한계와 다음 단계 -->
+    <section class="card">
+      <h2>한계와 다음 단계</h2>
+      <ul>
+        <li>팀 주소가 <code>/team</code>으로 고정돼 있어, 여러 팀에 속한 사람이 특정 팀 화면을 링크로 공유하거나 탭마다 다른 팀을 열기 어렵습니다.</li>
+        <li>로그인은 카카오만 지원합니다. Google 로그인과 가입 QR은 아직 없습니다.</li>
+        <li>앱을 닫았을 때 울리는 푸시 알림은 없습니다. 화면 안 실시간 알림만 있습니다.</li>
+        <li>도메인 연결과 Cloudflare Workers 이전을 계획하고 있습니다.</li>
+      </ul>
+    </section>
+
+    <div class="project-actions" style="margin-top:2rem">
+      <a href="https://saya-club-kor.vercel.app/" class="btn" target="_blank" rel="noopener noreferrer">서비스 바로가기</a>
+    </div>
+    <p class="detail-note">팀 화면은 카카오 로그인이 필요합니다.</p>
+
+    <div class="page-return">
+      <a href="portfolio.html" class="back-link">&larr; 포트폴리오로 돌아가기</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 algethi97. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
